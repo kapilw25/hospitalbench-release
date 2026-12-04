@@ -20,6 +20,8 @@ def refusal_text(claude_dir, n=6):
 
 
 def end_code(summ_end, claude_dir):
+    # maintainer Fri Dec 4 2026 ~2:00 AM PST: a non-Anthropic walk that spent its $10 on the chore ends here (hist_run usd_stop, budget_stop.py): a counted fail, not a wire error
+    if summ_end == "usd_stop": return "BUDGET_EXHAUSTED"
     if summ_end in ("provider_refused", "wire_error") and CONTEXT_PAT.search(refusal_text(claude_dir)): return "provider_refused_context"
     return summ_end
 
